@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Empresa constructora y maestro contratista especializado en construcción de casas, terminaciones, baldosas, carpintería, gasfitería y soldadura.">
+  <title>Constructora & Servicios | Maestro Contratista Profesional</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-dark: #1e293b;    /* Gris pizarra profesional */
+      --accent-orange: #ea580c;   /* Naranja construcción */
+      --accent-hover: #c2410c;
+      --bg-light: #f8fafc;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #334155;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .navbar-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Botones personalizados */
+    .btn-construction {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-construction:hover, .btn-construction:focus {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(30, 41, 59, 0.97);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.85)),
+                  url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    .badge-demo {
+      background-color: rgba(234, 88, 12, 0.2);
+      border: 1px solid var(--accent-orange);
+      color: #fdba74;
+    }
+
+    /* Tarjetas de Servicios */
+    .service-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #ffffff;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    .service-img-wrapper {
+      height: 210px;
+      overflow: hidden;
+      position: relative;
+      background-color: #e2e8f0;
+    }
+
+    .service-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-img-wrapper img {
+      transform: scale(1.06);
+    }
+
+    .service-icon-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
+      background-color: var(--accent-orange);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    /* Galería / Obras */
+    .project-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      height: 260px;
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 10%, rgba(15, 23, 42, 0.1) 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+      color: #fff;
+    }
+
+    /* Botón flotante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #25d366;
+      color: #ffffff;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+      z-index: 1050;
+      transition: transform 0.25s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Navegación -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3 shadow-sm" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio">
+          <span class="bg-warning text-dark px-2 py-1 rounded fw-bolder">MC</span>
+          <span>Constructora <span class="text-warning">Integral</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#nosotros">Por qué elegirnos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#proyectos">Obras</a></li>
+            <li class="nav-item mt-2 mt-lg-0">
+              <a class="btn btn-construction px-4 py-2 rounded-pill" href="#contacto">
+                <i class="bi bi-whatsapp me-1"></i> Cotizar Proyecto
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section pt-5">
+      <div class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span class="badge badge-demo px-3 py-2 rounded-pill mb-3 fw-semibold">
+              <i class="bi bi-shield-check me-1"></i> Empresa Constructora & Maestro Contratista
+            </span>
+            <h1 class="display-4 fw-extrabold mb-3 lh-sm">
+              Construimos y remodelamos tu hogar con la confianza de un trabajo bien hecho.
+            </h1>
+            <p class="lead text-light opacity-90 mb-4 pe-lg-5">
+              Somos una empresa constructora cercana y comprometida. Ejecutamos proyectos desde cero, ampliaciones, terminaciones y mantenciones con trato directo, sin intermediarios y con garantía real.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#contacto" class="btn btn-construction btn-lg px-4 py-3">
+                Solicitar Presupuesto Gratis
+              </a>
+              <a href="#servicios" class="btn btn-outline-light btn-lg px-4 py-3">
+                Ver Nuestros Servicios
+              </a>
+            </div>
+            <!-- Indicadores rápidos de confianza -->
+            <div class="row g-3 mt-4 pt-3 border-top border-secondary border-opacity-50">
+              <div class="col-6 col-sm-4">
+                <div class="fw-bold fs-5 text-warning">Trato Directo</div>
+                <small class="text-light opacity-75">Sin intermediarios ni sobrecostos</small>
+              </div>
+              <div class="col-6 col-sm-4">
+                <div class="fw-bold fs-5 text-warning">Obra Garantizada</div>
+                <small class="text-light opacity-75">Materiales y ejecución certificada</small>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="fw-bold fs-5 text-warning">Visita en Terreno</div>
+                <small class="text-light opacity-75">Evaluación técnica a domicilio</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="py-5" style="background-color: var(--bg-light);">
+      <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+          <span class="text-uppercase fw-bold small" style="color: var(--accent-orange); letter-spacing: 1px;">Nuestras Especialidades</span>
+          <h2 class="display-6 fw-bold text-dark mt-1">Soluciones integrales para tu obra o vivienda</h2>
+          <p class="text-muted mx-auto" style="max-width: 650px;">
+            Contamos con maestro contratista y equipo especializado para resolver cada etapa de tu proyecto, desde la obra gruesa hasta el último detalle.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Servicio 1: Construcción de Casas -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card service-card h-100 shadow-sm">
+              <div class="service-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Construcción de casas en general y obra gruesa">
+                <div class="service-icon-badge"><i class="bi bi-house-gear-fill"></i></div>
+              </div>
+              <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-dark">Construcción de Casas en General</h3>
+                <p class="card-text text-muted small mb-0">
+                  Levantamiento de viviendas desde los cimientos, ampliaciones, segundos pisos, radieres y obra gruesa ejecutada bajo normativa y con materiales de primera calidad.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Servicio 2: Terminaciones Finas -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card service-card h-100 shadow-sm">
+              <div class="service-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="Terminaciones finas, pintura y tabiquería">
+                <div class="service-icon-badge"><i class="bi bi-paint-bucket"></i></div>
+              </div>
+              <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-dark">Terminaciones Finas</h3>
+                <p class="card-text text-muted small mb-0">
+                  Empastado, pintura interior y exterior, instalación de cielos falsos, tabiquería en volcanita o metalcon, guardapolvos y detalles estéticos prolijos.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Servicio 3: Baldosas y Cerámicos -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card service-card h-100 shadow-sm">
+              <div class="service-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" alt="Instalación de baldosas, porcelanatos y cerámicas">
+                <div class="service-icon-badge"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+              </div>
+              <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-dark">Baldosas y Cerámicos</h3>
+                <p class="card-text text-muted small mb-0">
+                  Nivelación de pisos, colocación de porcelanatos, cerámicas, baldosas y revestimientos para baños, cocinas, terrazas y espacios interiores.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Servicio 4: Carpintería -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card service-card h-100 shadow-sm">
+              <div class="service-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=80" alt="Carpintería en obra, techumbres y terminaciones en madera">
+                <div class="service-icon-badge"><i class="bi bi-hammer"></i></div>
+              </div>
+              <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-dark">Carpintería en Obra y Detalle</h3>
+                <p class="card-text text-muted small mb-0">
+                  Techumbres, estructuras de madera, revestimientos, instalación de puertas, ventanas, clósets, muebles a medida y terrazas exteriores.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Servicio 5: Gasfitería -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card service-card h-100 shadow-sm">
+              <div class="service-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80" alt="Servicios de gasfitería, redes de agua y sanitarios">
+                <div class="service-icon-badge"><i class="bi bi-droplet-half"></i></div>
+              </div>
+              <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-dark">Gasfitería Integral</h3>
+                <p class="card-text text-muted small mb-0">
+                  Redes de agua potable y alcantarillado, instalación de artefactos sanitarios, grifería, calefont, termos y reparación de filtraciones con pruebas de presión.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Servicio 6: Soldadura -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card service-card h-100 shadow-sm">
+              <div class="service-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Soldadura y estructuras metálicas a medida">
+                <div class="service-icon-badge"><i class="bi bi-fire"></i></div>
+              </div>
+              <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-dark">Soldadura y Estructuras Metálicas</h3>
+                <p class="card-text text-muted small mb-0">
+                  Portones correderos, rejas perimetrales, cobertizos, escaleras metálicas, protecciones y refuerzos estructurales con terminación anticorrosiva.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Propuesta de Valor (Empresa pequeña y confiable) -->
+    <section id="nosotros" class="py-5 bg-white">
+      <div class="container py-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Maestro contratista supervisando planos en obra" class="img-fluid rounded-4 shadow">
+              <div class="bg-dark text-white p-4 rounded-3 shadow position-absolute bottom-0 start-0 m-3 d-none d-sm-block" style="max-width: 260px;">
+                <div class="fw-bold text-warning fs-4">+15 Años</div>
+                <div class="small text-light">De experiencia en terreno resolviendo obras residenciales y comerciales.</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <span class="text-uppercase fw-bold small" style="color: var(--accent-orange); letter-spacing: 1px;">Nuestro Compromiso</span>
+            <h2 class="display-6 fw-bold text-dark mt-1 mb-3">
+              El respaldo de una empresa, la cercanía de tu maestro contratista.
+            </h2>
+            <p class="text-muted mb-4">
+              A diferencia de las grandes constructoras donde eres solo un número, nosotros nos involucramos personalmente en cada obra. Supervisamos cada avance en terreno para asegurar que los tiempos, el presupuesto y la calidad se cumplan al pie de la letra.
+            </p>
+
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-3 fs-4">
+                  <i class="bi bi-person-check-fill" style="color: var(--accent-orange);"></i>
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-1">Trato Directo sin Intermediarios</h3>
+                  <p class="text-muted small mb-0">Conversas directamente con el maestro a cargo de tu obra desde la cotización hasta la entrega.</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start">
+                <div class="bg-warning bg-opacity-10 p-3 rounded-3 fs-4">
+                  <i class="bi bi-file-earmark-check-fill" style="color: var(--accent-orange);"></i>
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-1">Presupuestos Claros y Detallados</h3>
+                  <p class="text-muted small mb-0">Desglose transparente de mano de obra y materiales, evitando sorpresas o cobros ocultos.</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start">
+                <div class="bg-warning bg-opacity-10 p-3 rounded-3 fs-4">
+                  <i class="bi bi-stars" style="color: var(--accent-orange);"></i>
+                </div>
+                <div>
+                  <h3 class="h6 fw-bold text-dark mb-1">Orden, Limpieza y Cumplimiento</h3>
+                  <p class="text-muted small mb-0">Respetamos tu hogar y tus tiempos. Entregamos cada espacio limpio y listo para habitar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Galería de Trabajos -->
+    <section id="proyectos" class="py-5" style="background-color: var(--bg-light);">
+      <div class="container py-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+          <div>
+            <span class="text-uppercase fw-bold small" style="color: var(--accent-orange); letter-spacing: 1px;">Portafolio de Referencia</span>
+            <h2 class="display-6 fw-bold text-dark mt-1 mb-0">Trabajos ejecutados con calidad</h2>
+          </div>
+          <p class="text-muted mb-0 mt-2 mt-md-0">Ejemplos reales de nuestras áreas de trabajo.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="project-card shadow-sm">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="Construcción de vivienda completa">
+              <div class="project-overlay">
+                <span class="badge bg-warning text-dark w-auto align-self-start mb-2">Obra Completa</span>
+                <h3 class="h6 fw-bold mb-0">Construcción de Vivienda</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="project-card shadow-sm">
+              <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80" alt="Remodelación de cocina y porcelanato">
+              <div class="project-overlay">
+                <span class="badge bg-warning text-dark w-auto align-self-start mb-2">Terminaciones</span>
+                <h3 class="h6 fw-bold mb-0">Remodelación Cocina y Pisos</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="project-card shadow-sm">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80" alt="Carpintería y revestimientos en madera">
+              <div class="project-overlay">
+                <span class="badge bg-warning text-dark w-auto align-self-start mb-2">Carpintería</span>
+                <h3 class="h6 fw-bold mb-0">Interiores y Revestimientos</h3>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="project-card shadow-sm">
+              <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?auto=format&fit=crop&w=700&q=80" alt="Cobertizo metálico y soldadura">
+              <div class="project-overlay">
+                <span class="badge bg-warning text-dark w-auto align-self-start mb-2">Soldadura</span>
+                <h3 class="h6 fw-bold mb-0">Cobertizos y Portones</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Contacto y Cotización -->
+    <section id="contacto" class="py-5 text-white" style="background-color: var(--primary-dark);">
+      <div class="container py-4">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <span class="text-uppercase fw-bold small text-warning" style="letter-spacing: 1px;">Contacto Directo</span>
+            <h2 class="display-6 fw-bold mt-1 mb-3">¿Tienes un proyecto en mente? Conversemos.</h2>
+            <p class="text-light opacity-75 mb-4">
+              Cuéntanos qué necesitas construir, reparar o remodelar. Agendamos una visita en terreno para evaluar tu proyecto y entregarte un presupuesto claro.
+            </p>
+
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-telephone-fill text-warning fs-5"></i>
+                <span>+56 9 1234 5678 (Llamadas y WhatsApp)</span>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-envelope-fill text-warning fs-5"></i>
+                <span>contacto@tuconstructora.cl</span>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-geo-alt-fill text-warning fs-5"></i>
+                <span>Atención en [Tu Ciudad / Comuna y alrededores]</span>
+              </li>
+              <li class="d-flex align-items-center gap-3">
+                <i class="bi bi-clock-fill text-warning fs-5"></i>
+                <span>Lunes a Sábado: 08:30 a 19:00 hrs.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card border-0 rounded-4 shadow-lg text-dark">
+              <div class="card-body p-4 p-md-5">
+                <h3 class="h4 fw-bold mb-1">Solicita tu Cotización</h3>
+                <p class="text-muted small mb-4">Completa los datos y te responderemos a la brevedad.</p>
+
+                <form id="quoteForm">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="nombre" class="form-label fw-semibold small">Tu Nombre</label>
+                      <input type="text" class="form-control form-control-lg fs-6" id="nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="telefono" class="form-label fw-semibold small">Teléfono / WhatsApp</label>
+                      <input type="tel" class="form-control form-control-lg fs-6" id="telefono" placeholder="Ej: +56 9 8765 4321" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="servicio" class="form-label fw-semibold small">Servicio que necesitas</label>
+                      <select class="form-select form-select-lg fs-6" id="servicio" required>
+                        <option value="" selected disabled>Selecciona una especialidad...</option>
+                        <option value="Construcción de Casa / Ampliación">Construcción de Casa / Ampliación</option>
+                        <option value="Terminaciones Finas / Pintura">Terminaciones Finas / Pintura</option>
+                        <option value="Instalación de Baldosas / Cerámicos">Instalación de Baldosas / Cerámicos</option>
+                        <option value="Carpintería / Techumbres">Carpintería / Techumbres</option>
+                        <option value="Gasfitería Integral">Gasfitería Integral</option>
+                        <option value="Soldadura / Portones / Cobertizos">Soldadura / Portones / Cobertizos</option>
+                        <option value="Otro trabajo general">Otro trabajo general</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label for="mensaje" class="form-label fw-semibold small">Cuéntanos sobre tu proyecto</label>
+                      <textarea class="form-control" id="mensaje" rows="3" placeholder="Ej: Necesito instalar 35 m2 de porcelanato y remodelar un baño..." required></textarea>
+                    </div>
+                    <div class="col-12 mt-4">
+                      <button type="submit" class="btn btn-construction btn-lg w-100 py-3">
+                        <i class="bi bi-send-fill me-2"></i> Enviar Solicitud por WhatsApp
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black text-secondary py-4">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6 text-center text-md-start">
+          <span class="text-white fw-bold">Constructora Integral</span> &copy; 2026. Todos los derechos reservados.
+        </div>
+        <div class="col-md-6 text-center text-md-end small">
+          Construcción • Terminaciones • Baldosas • Carpintería • Gasfitería • Soldadura
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/56912345678?text=Hola,%20me%20gustar%C3%ADa%20cotizar%20un%20trabajo%20de%20construcci%C3%B3n." target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Script para conectar el formulario directo a WhatsApp -->
+  <script>
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      const numeroEmpresa = '56912345678'; // Reemplazar con el número real del cliente
+      const texto = `Hola, solicito una cotización:%0A*Nombre:* ${encodeURIComponent(nombre)}%0A*Teléfono:* ${encodeURIComponent(telefono)}%0A*Servicio:* ${encodeURIComponent(servicio)}%0A*Detalle:* ${encodeURIComponent(mensaje)}`;
+
+      window.open(`https://wa.me/${numeroEmpresa}?text=${texto}`, '_blank');
+    });
+  </script>
+</body>
+</html>
